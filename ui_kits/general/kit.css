@@ -1,0 +1,242 @@
+/* General UI kit — Dan Richards
+   Loads after colors_and_type.css. Only component-level styles here. */
+
+/* ── Masthead ─────────────────────────────────────────────── */
+.dr-masthead {
+  position: sticky; top: 0; z-index: 10;
+  display: grid; grid-template-columns: auto 1fr auto;
+  align-items: center; gap: var(--space-12);
+  padding: var(--space-5) var(--space-10);
+  background: rgba(244, 236, 221, 0.92);
+  border-bottom: 1px solid var(--border-subtle);
+  backdrop-filter: saturate(110%);
+}
+.dr-wordmark {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--dr-ink);
+  text-decoration: none;
+}
+.dr-wordmark em { font-style: italic; color: var(--dr-violet); }
+.dr-nav { display: flex; gap: var(--space-8); justify-content: center; }
+.dr-nav a {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--dr-ink-soft);
+  text-decoration: none;
+  padding: 6px 2px;
+  border-bottom: 1.5px solid transparent;
+  transition: color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard);
+}
+.dr-nav a:hover { color: var(--dr-violet); }
+.dr-nav a.is-active { color: var(--dr-ink); border-color: var(--dr-violet); }
+.dr-masthead__cta { display: flex; align-items: center; gap: var(--space-5); }
+
+/* ── Buttons ──────────────────────────────────────────────── */
+.dr-btn {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1;
+  border-radius: var(--radius-md);
+  padding: 11px 18px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background var(--dur-base) var(--ease-standard),
+              color var(--dur-base) var(--ease-standard),
+              border-color var(--dur-base) var(--ease-standard);
+}
+.dr-btn--sm { padding: 7px 13px; font-size: 13px; }
+.dr-btn--primary { background: var(--accent); color: var(--dr-cream); }
+.dr-btn--primary:hover { background: var(--accent-hover); }
+.dr-btn--primary:active { background: var(--accent-pressed); }
+.dr-btn--secondary { background: transparent; color: var(--dr-ink); border-color: var(--border-default); }
+.dr-btn--secondary:hover { border-color: var(--dr-violet); color: var(--dr-violet); }
+.dr-btn--ghost { background: transparent; color: var(--dr-violet); padding-left: 0; padding-right: 0; }
+.dr-btn--ghost:hover { color: var(--dr-plum); }
+
+.dr-link {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--dr-violet);
+  text-decoration: none;
+}
+.dr-link--inverse { color: var(--dr-violet-soft); }
+.dr-link:hover { color: var(--dr-plum); }
+.dr-link--inverse:hover { color: var(--dr-cream); }
+
+/* ── Hero ─────────────────────────────────────────────────── */
+.dr-hero {
+  background: var(--dr-plum);
+  color: var(--dr-cream);
+  padding: var(--space-24) 0 var(--space-20);
+  position: relative;
+  overflow: hidden;
+}
+.dr-hero__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(56px, 7vw, 124px);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  color: var(--dr-cream);
+  margin: var(--space-6) 0 var(--space-6);
+  max-width: 16ch;
+}
+.dr-hero__title em { font-style: italic; color: var(--dr-violet-soft); }
+.dr-hero__lead {
+  font-size: 19px; line-height: 1.55;
+  color: rgba(244, 236, 221, 0.78);
+  max-width: 52ch;
+  margin: 0 0 var(--space-10);
+}
+.dr-hero__actions { display: flex; align-items: center; gap: var(--space-6); }
+.dr-eyebrow--inverse { color: var(--dr-violet-soft); }
+
+/* ── Issue card ───────────────────────────────────────────── */
+.dr-issue {
+  background: var(--dr-paper);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6) var(--space-6) var(--space-5);
+  display: flex; flex-direction: column; gap: var(--space-3);
+  transition: box-shadow var(--dur-base) var(--ease-standard),
+              border-color var(--dur-base) var(--ease-standard);
+  cursor: pointer;
+}
+.dr-issue:hover { box-shadow: var(--shadow-2); border-color: var(--dr-violet-40); }
+.dr-issue__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--dr-ink);
+  margin: 0;
+}
+.dr-issue__title em { font-style: italic; color: var(--dr-violet); }
+.dr-issue__dek {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--fg-2);
+  margin: 0;
+}
+.dr-issue__byline { margin: var(--space-3) 0 0; }
+
+/* ── Section: featured ────────────────────────────────────── */
+.dr-section { padding: var(--space-20) 0; }
+.dr-section__head {
+  display: grid; grid-template-columns: 1fr auto;
+  align-items: end; gap: var(--space-8);
+  margin-bottom: var(--space-10);
+}
+.dr-section__head h2 {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(36px, 3.6vw, 56px); line-height: 1.05;
+  letter-spacing: -0.02em; margin: var(--space-3) 0 0;
+  max-width: 18ch;
+}
+.dr-section__head h2 em { font-style: italic; color: var(--dr-violet); }
+.dr-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+}
+
+/* ── Newsletter ───────────────────────────────────────────── */
+.dr-newsletter {
+  background: var(--dr-paper);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: var(--space-20) 0;
+  text-align: left;
+}
+.dr-newsletter__title {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(36px, 3.6vw, 64px); line-height: 1.02;
+  letter-spacing: -0.02em; margin: var(--space-3) 0 var(--space-5);
+}
+.dr-newsletter__title em { font-style: italic; color: var(--dr-violet); }
+.dr-newsletter__lead {
+  font-size: 17px; line-height: 1.55;
+  color: var(--fg-2);
+  max-width: 50ch;
+  margin: 0 0 var(--space-8);
+}
+.dr-newsletter__form { display: flex; gap: var(--space-3); max-width: 460px; }
+.dr-newsletter__form input {
+  flex: 1;
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--dr-ink);
+  background: var(--dr-pure-white);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  outline: none;
+  transition: border-color var(--dur-base), box-shadow var(--dur-base);
+}
+.dr-newsletter__form input:focus { border-color: var(--dr-violet); box-shadow: 0 0 0 3px var(--focus-ring); }
+.dr-newsletter__sent { font-size: 16px; color: var(--dr-ink); margin: 0 0 var(--space-4); }
+.dr-newsletter__fine { margin: var(--space-4) 0 0; }
+
+/* ── Footer ───────────────────────────────────────────────── */
+.dr-footer {
+  background: var(--dr-plum-deep);
+  color: var(--dr-cream);
+  padding: var(--space-16) 0 var(--space-8);
+  border-top: 1px solid var(--dr-plum-line);
+}
+.dr-footer__inner {
+  display: grid;
+  grid-template-columns: 1.2fr 2fr;
+  gap: var(--space-16);
+  padding-bottom: var(--space-12);
+  border-bottom: 1px solid var(--dr-plum-line);
+}
+.dr-footer__brand { display: flex; flex-direction: column; gap: var(--space-4); }
+.dr-footer__brand .dr-meta { color: rgba(220, 208, 255, 0.6); }
+.dr-sigil {
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--dr-cream);
+}
+.dr-sigil em { font-style: italic; color: var(--dr-violet-soft); }
+.dr-footer__cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-8); }
+.dr-footer__cols > div { display: flex; flex-direction: column; gap: var(--space-2); }
+.dr-footer__heading {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dr-violet-soft);
+  margin: 0 0 var(--space-3);
+}
+.dr-footer__cols a {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: rgba(244, 236, 221, 0.82);
+  text-decoration: none;
+  transition: color var(--dur-fast);
+}
+.dr-footer__cols a:hover { color: var(--dr-cream); }
+.dr-footer__colophon {
+  display: flex; justify-content: space-between;
+  padding-top: var(--space-6);
+}
+.dr-footer__colophon .dr-meta { color: rgba(220, 208, 255, 0.55); }
+
+/* ── Wide container override for kit ──────────────────────── */
+.dr-container { padding-left: var(--space-10); padding-right: var(--space-10); }
+@media (max-width: 800px) {
+  .dr-grid { grid-template-columns: 1fr; }
+  .dr-masthead { grid-template-columns: 1fr auto; gap: var(--space-4); }
+  .dr-nav { display: none; }
+}

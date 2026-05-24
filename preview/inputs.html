@@ -1,0 +1,41 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Inputs</title><link rel="stylesheet" href="_card.css">
+<style>
+  body { padding: 28px 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+  .field { display:flex; flex-direction: column; gap: 6px; }
+  label { font-family: var(--font-body); font-size: 13px; font-weight: 500; color: var(--dr-ink); }
+  input, select, textarea {
+    font-family: var(--font-body); font-size: 14px; color: var(--dr-ink);
+    background: #FFFFFF; border: 1px solid #D6CBB6; border-radius: 4px;
+    padding: 9px 12px; outline: none; transition: border-color 200ms, box-shadow 200ms;
+  }
+  input:focus, select:focus, textarea:focus { border-color: #6B3DD9; box-shadow: 0 0 0 3px rgba(107,61,217,0.18); }
+  .hint { font-family: var(--font-mono); font-size: 11px; color: var(--dr-muted); letter-spacing: 0.04em; }
+  .error { border-color: #C8567E; }
+  .error-hint { color: #C8567E; }
+</style></head>
+<body>
+  <div class="field">
+    <label>Email address</label>
+    <input type="email" value="dan@richards.studio" />
+    <span class="hint">We&rsquo;ll send one issue per quarter.</span>
+  </div>
+  <div class="field">
+    <label>Topic</label>
+    <select><option>Letters from the desk</option><option>Quarterly notes</option></select>
+    <span class="hint">Optional.</span>
+  </div>
+  <div class="field" style="grid-column: 1 / -1;">
+    <label>A short note</label>
+    <textarea rows="3" placeholder="What brought you here?"></textarea>
+  </div>
+  <div class="field">
+    <label>Handle</label>
+    <input class="error" value="dan richards" />
+    <span class="hint error-hint">Letters and dashes only.</span>
+  </div>
+  <div class="field">
+    <label>Focused</label>
+    <input value="Tab into me &mdash;" style="border-color:#6B3DD9; box-shadow: 0 0 0 3px rgba(107,61,217,0.18)" />
+  </div>
+</body></html>

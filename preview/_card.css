@@ -1,0 +1,42 @@
+/* Shared base for preview cards — keep cards visually consistent.
+   Each card sets its own padding/layout but inherits colors+type. */
+@import url('../colors_and_type.css');
+
+html, body {
+  background: var(--dr-cream);
+  color: var(--dr-ink);
+  margin: 0;
+  padding: 0;
+}
+body {
+  padding: 28px 32px;
+}
+.card-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dr-muted);
+  margin: 0 0 18px;
+}
+.swatch-grid {
+  display: grid;
+  gap: 14px;
+}
+.swatch {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--dr-ink-soft);
+}
+.swatch .chip {
+  height: 64px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(31, 18, 53, 0.06);
+}
+.swatch .meta { display: flex; justify-content: space-between; gap: 8px; }
+.swatch .name { color: var(--dr-ink); text-transform: none; letter-spacing: 0; font-family: var(--font-body); font-weight: 500; font-size: 12px; }
+.swatch .hex { color: var(--dr-muted); }

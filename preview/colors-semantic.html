@@ -1,0 +1,24 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Semantic tokens</title><link rel="stylesheet" href="_card.css">
+<style>
+  .tok-grid { display:grid; grid-template-columns: repeat(2, 1fr); gap: 16px 28px; }
+  .tok { display:flex; gap:12px; align-items:center; }
+  .tok .dot { width: 28px; height: 28px; border-radius: 6px; flex: 0 0 28px; border: 1px solid rgba(31,18,53,0.06); }
+  .tok .lbl { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.04em; color: var(--dr-ink); }
+  .tok .lbl b { color: var(--dr-violet); font-weight: 500; }
+  .tok .lbl span { color: var(--dr-muted); }
+</style></head>
+<body>
+  <div class="tok-grid">
+    <div class="tok"><div class="dot" style="background:#1B1130"></div><div class="lbl"><b>--fg-1</b> <span>ink</span></div></div>
+    <div class="tok"><div class="dot" style="background:#F4ECDD"></div><div class="lbl"><b>--bg-1</b> <span>cream</span></div></div>
+    <div class="tok"><div class="dot" style="background:#3D2E5C"></div><div class="lbl"><b>--fg-2</b> <span>ink soft</span></div></div>
+    <div class="tok"><div class="dot" style="background:#FAF4E6"></div><div class="lbl"><b>--bg-2</b> <span>paper</span></div></div>
+    <div class="tok"><div class="dot" style="background:#6E5E84"></div><div class="lbl"><b>--fg-3</b> <span>muted</span></div></div>
+    <div class="tok"><div class="dot" style="background:#E3DAF7"></div><div class="lbl"><b>--bg-3</b> <span>violet 20</span></div></div>
+    <div class="tok"><div class="dot" style="background:#F4ECDD;border:1px solid #2E1A4A"></div><div class="lbl"><b>--fg-inverse</b> <span>cream on plum</span></div></div>
+    <div class="tok"><div class="dot" style="background:#2E1A4A"></div><div class="lbl"><b>--bg-inverse</b> <span>plum</span></div></div>
+    <div class="tok"><div class="dot" style="background:#6B3DD9"></div><div class="lbl"><b>--accent / --link</b> <span>violet</span></div></div>
+    <div class="tok"><div class="dot" style="background:#D6CBB6"></div><div class="lbl"><b>--border-default</b> <span>rule</span></div></div>
+  </div>
+</body></html>

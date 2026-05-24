@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Sigil</title><link rel="stylesheet" href="_card.css">
+<style>
+  body { padding: 32px; display: flex; gap: 28px; align-items: center; justify-content: center; }
+  .tile { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .sigil { font-family: var(--font-display); font-size: 96px; line-height: 1; letter-spacing: -0.02em; width: 130px; height: 130px; display: flex; align-items: center; justify-content: center; border-radius: 12px; }
+  .sigil em { font-style: italic; color: var(--dr-violet); }
+  .light { background: #F4ECDD; color: var(--dr-ink); }
+  .paper { background: #FAF4E6; color: var(--dr-ink); border: 1px solid #E6DEC9; }
+  .dark { background: #2E1A4A; color: var(--dr-cream); }
+  .dark em { color: var(--dr-violet-soft); }
+  .lbl { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.06em; color: var(--dr-muted); text-transform: uppercase; }
+</style></head>
+<body>
+  <div class="tile"><div class="sigil light">D<em>R</em></div><div class="lbl">on cream</div></div>
+  <div class="tile"><div class="sigil paper">D<em>R</em></div><div class="lbl">on paper</div></div>
+  <div class="tile"><div class="sigil dark">D<em>R</em></div><div class="lbl">on plum</div></div>
+</body></html>
