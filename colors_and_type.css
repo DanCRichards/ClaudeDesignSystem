@@ -1,0 +1,286 @@
+/* =============================================================
+   Dan Richards Design System — Colors & Typography
+   Source of truth for tokens. Import this from any HTML you ship.
+
+       <link rel="stylesheet" href="colors_and_type.css" />
+
+   Fonts are loaded from Google Fonts. If you need to ship offline,
+   download the WOFF2 files from fonts.google.com and host them
+   under /fonts — substitute the @import for @font-face blocks.
+   ============================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400..700&family=DM+Mono:wght@400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  /* ── Brand / Primary ──────────────────────────────────────── */
+  --dr-plum:        #2E1A4A;   /* deep editorial surface — dominant dark */
+  --dr-plum-deep:   #1F1235;   /* deeper plum for layering */
+  --dr-plum-line:   #4A3270;   /* hairline on plum */
+  --dr-violet:      #6B3DD9;   /* vivid accent — italics, sigil */
+  --dr-violet-soft: #A78BFA;   /* soft accent / highlight */
+  --dr-lavender:    #DCD0FF;   /* very soft accent (chips on dark) */
+
+  /* Plum tints */
+  --dr-plum-100: #2E1A4A;
+  --dr-plum-80:  #574272;
+  --dr-plum-60:  #816C97;
+  --dr-plum-40:  #ABA1BD;
+  --dr-plum-20:  #D5CFE2;
+
+  /* Violet tints */
+  --dr-violet-100: #6B3DD9;
+  --dr-violet-80:  #8965E0;
+  --dr-violet-60:  #A68DE7;
+  --dr-violet-40:  #C5B5EF;
+  --dr-violet-20:  #E3DAF7;
+
+  /* ── Neutrals (warm paper) ────────────────────────────────── */
+  --dr-cream:    #F4ECDD;   /* dominant warm off-white */
+  --dr-paper:    #FAF4E6;   /* card / elevated surface */
+  --dr-pure-white: #FFFFFF;
+  --dr-rule:     #D6CBB6;   /* hairline on cream */
+  --dr-ink:      #1B1130;   /* primary text — near-black with violet undertone */
+  --dr-ink-soft: #3D2E5C;   /* secondary text on cream */
+  --dr-muted:    #6E5E84;   /* tertiary / meta on cream */
+
+  /* ── Accents (use sparingly — one per artifact) ───────────── */
+  --dr-marigold: #E0A93B;   /* warm positive / boost */
+  --dr-rose:     #C8567E;   /* soft negative / deficit */
+  --dr-seafoam:  #4DA89E;   /* cool reference accent */
+
+  /* ── Semantic (light surface default) ─────────────────────── */
+  --fg-1:       var(--dr-ink);
+  --fg-2:       var(--dr-ink-soft);
+  --fg-3:       var(--dr-muted);
+  --fg-inverse: var(--dr-cream);
+
+  --bg-1: var(--dr-cream);
+  --bg-2: var(--dr-paper);
+  --bg-3: var(--dr-violet-20);
+  --bg-inverse: var(--dr-plum);
+
+  --border-subtle:  #E6DEC9;
+  --border-default: var(--dr-rule);
+  --border-strong:  var(--dr-plum-40);
+
+  --accent:         var(--dr-violet);
+  --accent-hover:   #5A30C2;
+  --accent-pressed: #4A26A6;
+  --link:           var(--dr-violet);
+  --link-hover:     var(--dr-plum);
+
+  --focus-ring:     rgba(107, 61, 217, 0.4);
+
+  --status-info:    var(--dr-violet-soft);
+  --status-success: var(--dr-marigold);
+  --status-warning: #D08A2E;
+  --status-danger:  var(--dr-rose);
+
+  /* ── Typography ───────────────────────────────────────────── */
+  --font-display: 'Instrument Serif', 'Newsreader', 'Times New Roman', serif;
+  --font-body:    'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono:    'DM Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Type scale — display is BIG (serif works hard at scale) */
+  --fs-display-xl: clamp(72px, 9vw, 156px);
+  --fs-display-l:  clamp(56px, 7vw, 124px);
+  --fs-display-m:  clamp(44px, 5vw, 92px);
+  --fs-display-s:  clamp(36px, 3.6vw, 64px);
+  --fs-h1:         clamp(32px, 3.2vw, 52px);
+  --fs-h2:         clamp(26px, 2.4vw, 40px);
+  --fs-h3:         clamp(22px, 2vw, 30px);
+  --fs-h4:         22px;
+  --fs-body-lg:    18px;
+  --fs-body:       16px;
+  --fs-body-sm:    14px;
+  --fs-caption:    12px;
+  --fs-eyebrow:    13px;
+  --fs-mono:       13px;
+
+  --lh-tight:   0.98;
+  --lh-snug:    1.12;
+  --lh-base:    1.5;
+  --lh-relaxed: 1.6;
+
+  --tracking-tight:   -0.02em;
+  --tracking-normal:  0;
+  --tracking-wide:    0.04em;
+  --tracking-eyebrow: 0.2em;     /* masthead / eyebrow track-out */
+  --tracking-mono:    0.06em;
+
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+
+  /* ── Spacing (4px base) ───────────────────────────────────── */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* ── Radii (restrained — editorial) ───────────────────────── */
+  --radius-xs:   2px;
+  --radius-sm:   4px;
+  --radius-md:   6px;
+  --radius-lg:   10px;
+  --radius-xl:   16px;
+  --radius-pill: 999px;
+
+  /* ── Elevation — soft, violet-tinted shadows ──────────────── */
+  --shadow-1: 0 1px 2px rgba(31, 18, 53, 0.04), 0 1px 1px rgba(31, 18, 53, 0.03);
+  --shadow-2: 0 2px 6px rgba(31, 18, 53, 0.06), 0 1px 2px rgba(31, 18, 53, 0.04);
+  --shadow-3: 0 6px 18px rgba(31, 18, 53, 0.09), 0 2px 4px rgba(31, 18, 53, 0.04);
+  --shadow-4: 0 18px 44px rgba(31, 18, 53, 0.14), 0 4px 8px rgba(31, 18, 53, 0.05);
+  --shadow-inset: inset 0 0 0 1px rgba(31, 18, 53, 0.06);
+
+  /* ── Motion ───────────────────────────────────────────────── */
+  --ease-standard:   cubic-bezier(0.2, 0.0, 0.0, 1.0);
+  --ease-emphasised: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out:        cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 360ms;
+
+  /* ── Layout ───────────────────────────────────────────────── */
+  --container-narrow: 680px;   /* long-form prose */
+  --container-base:   960px;
+  --container-wide:   1180px;
+  --container-fluid:  1320px;
+}
+
+/* ── Base elements ─────────────────────────────────────────── */
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-relaxed);
+  color: var(--fg-1);
+  background: var(--bg-1);
+  text-rendering: optimizeLegibility;
+}
+
+/* ── Display & headings ────────────────────────────────────── */
+.dr-display-xl, .display-xl {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: var(--fs-display-xl); line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+}
+.dr-display-l, .display-l {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: var(--fs-display-l); line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+}
+.dr-display-m, .display-m {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: var(--fs-display-m); line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-tight);
+}
+.dr-display-s, .display-s {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: var(--fs-display-s); line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-tight);
+}
+
+h1, .h1 {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: var(--fs-h1); line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight); color: var(--fg-1); margin: 0;
+}
+h2, .h2 {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: var(--fs-h2); line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-tight); color: var(--fg-1); margin: 0;
+}
+h3, .h3 {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: var(--fs-h3); line-height: var(--lh-snug);
+  color: var(--fg-1); margin: 0;
+}
+h4, .h4 {
+  font-family: var(--font-body); font-weight: 600;
+  font-size: var(--fs-h4); line-height: var(--lh-snug);
+  letter-spacing: -0.005em; color: var(--fg-1); margin: 0;
+}
+
+/* Display italic is the brand's signature accent. */
+.dr-display-xl em, .dr-display-l em, .dr-display-m em, .dr-display-s em,
+h1 em, h2 em, h3 em, .display-xl em, .display-l em, .display-m em, .display-s em {
+  font-style: italic;
+  color: var(--dr-violet);
+}
+
+p, .dr-p {
+  font-family: var(--font-body); font-size: var(--fs-body);
+  line-height: var(--lh-relaxed); color: var(--fg-1);
+  margin: 0 0 1em;
+}
+
+.dr-lead {
+  font-size: var(--fs-body-lg);
+  line-height: 1.55;
+  color: var(--fg-2);
+}
+
+.dr-meta, small {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--tracking-mono);
+  color: var(--fg-3);
+}
+
+/* Eyebrow / masthead label */
+.dr-eyebrow {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--fs-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--dr-violet);
+}
+.dr-eyebrow::before {
+  content: ""; width: 28px; height: 1.5px;
+  background: currentColor; display: inline-block;
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--dr-violet-40);
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+a:hover { color: var(--link-hover); text-decoration-color: currentColor; }
+
+/* ── Utility ───────────────────────────────────────────────── */
+.dr-mono { font-family: var(--font-mono); letter-spacing: var(--tracking-mono); }
+.dr-italic { font-style: italic; }
+.dr-violet { color: var(--dr-violet); }
+.dr-rose   { color: var(--dr-rose); }
+.dr-gold   { color: var(--dr-marigold); }
+
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ── Containers ────────────────────────────────────────────── */
+.dr-container         { max-width: var(--container-base);   margin: 0 auto; padding: 0 var(--space-6); }
+.dr-container--narrow { max-width: var(--container-narrow); margin: 0 auto; padding: 0 var(--space-6); }
+.dr-container--wide   { max-width: var(--container-wide);   margin: 0 auto; padding: 0 var(--space-6); }
